@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Regalo de Navidad 🎁✨</title>
+
+  <style>
+    :root{
+      --bg1:#0b1b33;
+      --bg2:#13345f;
+      --glow:#7dd3ff;
+      --card:#ffffffd9;
+      --text:#0f172a;
+      --muted:#334155;
+
+      --red:#d61f3a;
+      --red2:#b4152b;
+      --green:#137a4b;
+      --green2:#0f5f3a;
+
+      --gold:#f5c542;
+      --shadow: 0 26px 65px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height:100vh;
+      color:var(--text);
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(125,211,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 25%, rgba(245,197,66,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* ===== subtle snow ===== */
+    .snow{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.55;
+      filter: blur(.2px);
+    }
+    .flake{
+      position:absolute;
+      top:-10vh;
+      width:6px;height:6px;
+      border-radius:999px;
+      background: rgba(255,255,255,.85);
+      animation: fall linear infinite;
+      box-shadow: 0 0 12px rgba(125,211,255,.25);
+    }
+    @keyframes fall{
+      to{ transform: translate(var(--dx), 120vh); }
+    }
+
+    /* ===== LOADER ===== */
+    .loader{
+      position:fixed; inset:0;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      background:
+        radial-gradient(900px 600px at 35% 25%, rgba(125,211,255,.25), transparent 55%),
+        linear-gradient(180deg, #0b1b33, #102a4f);
+      color:#fff;
+      z-index:9999;
+      animation: loaderOut 1s ease forwards;
+      animation-delay: 2.9s;
+    }
+    .loader .icon{
+      font-size:64px;
+      animation: pulse 1.25s ease-in-out infinite;
+      filter: drop-shadow(0 20px 28px rgba(0,0,0,.35));
+    }
+    .loader p{
+      margin:14px 0 0;
+      opacity:.92;
+      font-weight:800;
+      letter-spacing:.3px;
+      text-align:center;
+      padding:0 16px;
+    }
+    .loader .bar{
+      margin-top:18px;
+      width:min(340px, 84vw);
+      height:10px;
+      background: rgba(255,255,255,.16);
+      border-radius:999px;
+      overflow:hidden;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,.25);
+    }
+    .loader .bar > i{
+      display:block;
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(245,197,66,.95), rgba(125,211,255,.95));
+      border-radius:999px;
+      animation: loadBar 2.7s ease forwards;
+    }
+    @keyframes loadBar{ to{ width:100%; } }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.22); }
+    }
+    @keyframes loaderOut{
+      to{ opacity:0; pointer-events:none; }
+    }
+
+    /* ===== APP ===== */
+    .app{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px 14px 40px;
+      opacity:0;
+      animation: appIn 1s ease forwards;
+      animation-delay: 3.05s;
+      position:relative;
+      z-index:2;
+    }
+    @keyframes appIn{ to{ opacity:1; } }
+
+    .wrap{
+      width:min(980px, 94vw);
+      display:grid;
+      justify-items:center;
+      gap:14px;
+      position:relative;
+    }
+    .title{
+      text-align:center;
+      color:#fff;
+      text-shadow: 0 18px 42px rgba(0,0,0,.30);
+      user-select:none;
+    }
+    .title h1{
+      margin:0;
+      font-size: clamp(22px, 3.8vw, 44px);
+      letter-spacing:.2px;
+      line-height:1.05;
+    }
+    .title p{
+      margin:10px 0 0;
+      opacity:.92;
+      font-weight:650;
+      font-size: clamp(13px, 2.1vw, 16px);
+    }
+
+    /* ===== GIFT PREMIUM (Christmas) ===== */
+    .giftWrap{
+      position:relative;
+      width:280px;
+      height:280px;
+      display:grid;
+      place-items:center;
+      perspective: 1000px;
+      margin-top:6px;
+    }
+
+    .gift{
+      position:relative;
+      width:250px;
+      height:230px;
+      cursor:pointer;
+      transform-style:preserve-3d;
+      animation: giftIdle 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 20px 34px rgba(0,0,0,.28));
+      -webkit-tap-highlight-color: transparent;
+      user-select:none;
+    }
+    .gift:active{ transform: translateY(2px) rotateX(8deg); }
+
+    @keyframes giftIdle{
+      0%,100%{ transform: translateY(0) rotateX(9deg) rotateZ(-1deg); }
+      50%{ transform: translateY(-12px) rotateX(11deg) rotateZ(1deg); }
+    }
+
+    .box{
+      position:absolute;
+      left:0; right:0;
+      bottom:0;
+      margin:auto;
+      width:250px;
+      height:145px;
+      border-radius:22px;
+      background:
+        radial-gradient(120px 80px at 25% 15%, rgba(255,255,255,.25), transparent 55%),
+        linear-gradient(180deg, var(--red) 0%, var(--red2) 75%, #8f0e1f 100%);
+      overflow:hidden;
+      transform: translateZ(0);
+      box-shadow:
+        inset 0 8px 0 rgba(255,255,255,.12),
+        inset 0 -12px 26px rgba(0,0,0,.22);
+    }
+    .baseShadow{
+      position:absolute;
+      inset:auto -22px -28px -22px;
+      height:52px;
+      background: radial-gradient(closest-side, rgba(0,0,0,.32), transparent 70%);
+      filter: blur(2px);
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    .shine{
+      position:absolute;
+      inset:-40px -60px;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.24) 50%, transparent 65%);
+      transform: translateX(-55%);
+      animation: shineMove 3.2s ease-in-out infinite;
+      opacity:.9;
+      pointer-events:none;
+    }
+    @keyframes shineMove{
+      0%,100%{ transform: translateX(-55%); }
+      50%{ transform: translateX(30%); }
+    }
+
+    .ribbonV{
+      position:absolute;
+      top:0; bottom:0;
+      left:50%;
+      width:18px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #fff, #fef3c7);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.07);
+      opacity:.95;
+    }
+    .ribbonH{
+      position:absolute;
+      left:0; right:0;
+      top:56px;
+      height:18px;
+      background: linear-gradient(180deg, #fff, #fef3c7);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.07);
+      opacity:.95;
+    }
+
+    .lid{
+      position:absolute;
+      left:50%;
+      top:24px;
+      width:270px;
+      height:88px;
+      transform: translateX(-50%) translateZ(14px) rotateX(0deg);
+      transform-origin: 50% 100%;
+      border-radius:24px;
+      background:
+        radial-gradient(130px 70px at 25% 10%, rgba(255,255,255,.22), transparent 60%),
+        linear-gradient(180deg, var(--green) 0%, var(--green2) 70%, #0a472b 100%);
+      box-shadow:
+        0 18px 32px rgba(0,0,0,.26),
+        inset 0 8px 0 rgba(255,255,255,.12);
+      transition: transform 950ms cubic-bezier(.12,.92,.12,1);
+      will-change: transform;
+      overflow:hidden;
+    }
+    .lidShine{
+      position:absolute;
+      inset:-50px -60px;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+      transform: translateX(-40%);
+      animation: shineMove 3s ease-in-out infinite;
+      opacity:.95;
+      pointer-events:none;
+    }
+
+    /* Bow (gold) */
+    .bow{
+      position:absolute;
+      left:50%;
+      top:8px;
+      width:102px;
+      height:80px;
+      transform: translateX(-50%) translateZ(34px);
+      transition: transform 950ms cubic-bezier(.12,.92,.12,1), opacity 320ms ease;
+      will-change: transform;
+      pointer-events:none;
+    }
+    .loop{
+      position:absolute;
+      top:14px;
+      width:48px; height:34px;
+      background: linear-gradient(180deg, #fff, #fef3c7);
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(0,0,0,.18);
+    }
+    .loop.left{ left:0; transform: rotate(-18deg); }
+    .loop.right{ right:0; transform: rotate(18deg); }
+
+    .knot{
+      position:absolute;
+      left:50%;
+      top:28px;
+      width:18px; height:18px;
+      transform: translateX(-50%);
+      border-radius:7px;
+      background: linear-gradient(180deg, #fff, #fde68a);
+      box-shadow: 0 12px 22px rgba(0,0,0,.18);
+    }
+
+    .tail{
+      position:absolute;
+      top:52px;
+      width:14px; height:30px;
+      background: linear-gradient(180deg, #fff, #fde68a);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 12px 22px rgba(0,0,0,.14);
+    }
+    .tail.left{ left:32px; transform: rotate(8deg); }
+    .tail.right{ right:32px; transform: rotate(-8deg); }
+
+    /* OPEN */
+    .gift.open{
+      animation:none;
+      transform: translateY(-4px) rotateX(9deg);
+    }
+    .gift.open .lid{
+      transform: translateX(-50%) translateZ(70px) rotateX(79deg) translateY(-26px);
+    }
+    .gift.open .bow{
+      transform: translateX(-50%) translateZ(84px) translateY(-16px) rotateZ(8deg);
+      opacity:.0;
+    }
+    .gift.open .box{
+      animation: boxPop 760ms cubic-bezier(.12,.92,.18,1) both;
+    }
+    @keyframes boxPop{
+      0%{ transform: translateZ(0) scale(1); }
+      42%{ transform: translateZ(0) scale(1.03); }
+      72%{ transform: translateZ(0) scale(.993); }
+      100%{ transform: translateZ(0) scale(1); }
+    }
+
+    /* ===== CARD ===== */
+    .card{
+      position:absolute;
+      left:50%;
+      top:52%;
+      transform: translate(-50%, 46px) scale(.92);
+      width:min(620px, 92vw);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 20px 18px 16px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .7s ease, transform .7s cubic-bezier(.12,.92,.12,1);
+      border: 1px solid rgba(255,255,255,.45);
+    }
+    .card.show{
+      opacity:1;
+      transform: translate(-50%, -8px) scale(1);
+      pointer-events:auto;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(245,197,66,.16);
+      color: #8a5b00;
+      font-weight:900;
+      font-size: 13px;
+      letter-spacing:.2px;
+      user-select:none;
+    }
+    .cardTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .x{
+      border:0;
+      background:transparent;
+      font-size:18px;
+      cursor:pointer;
+      opacity:.7;
+      padding:8px 10px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+    .x:hover{ opacity:1; background: rgba(15,23,42,.06); }
+
+    .card h2{
+      margin:10px 0 10px;
+      font-size: clamp(18px, 3vw, 28px);
+      letter-spacing:.2px;
+    }
+    .card p{
+      margin:0;
+      line-height:1.55;
+      opacity:.92;
+      font-size: 15.5px;
+      white-space: pre-line;
+      color: #0f172a;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding:11px 14px;
+      border-radius: 14px;
+      font-weight:900;
+      font-size:14px;
+      transition: transform .12s ease, opacity .2s ease;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(245,197,66,.98), rgba(245,197,66,.86));
+      color:#2b1c00;
+      box-shadow: 0 14px 30px rgba(245,197,66,.20);
+    }
+    .btn.soft{
+      background: rgba(255,255,255,.65);
+      color:#0f172a;
+    }
+    .foot{
+      margin-top:12px;
+      font-size:12.5px;
+      opacity:.78;
+      color: rgba(255,255,255,.85);
+      text-align:center;
+      text-shadow: 0 12px 30px rgba(0,0,0,.35);
+      user-select:none;
+    }
+
+    /* ===== PARTICLES ===== */
+    .p{
+      position:fixed;
+      pointer-events:none;
+      animation: fly 1.85s cubic-bezier(.12,.85,.12,1) forwards;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.18));
+      will-change: transform, opacity;
+    }
+    @keyframes fly{
+      0%{ opacity:0; transform: translate(0, 0) scale(.88) rotate(0deg); }
+      12%{ opacity:1; }
+      100%{ opacity:0; transform: translate(var(--dx), -300px) scale(1.45) rotate(var(--rot)); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Snow layer -->
+  <div class="snow" id="snow"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="icon">🎁✨</div>
+    <p>Preparando tu sorpresa navideña…</p>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <!-- App -->
+  <main class="app">
+    <div class="wrap">
+      <div class="title">
+        <h1>Toca el regalo 🎄</h1>
+        <p>para descubrir el mensaje✨</p>
+      </div>
+
+      <div class="giftWrap">
+        <div class="gift" id="gift" role="button" aria-label="Abrir regalo">
+          <div class="lid"><div class="lidShine"></div></div>
+
+          <div class="bow">
+            <span class="loop left"></span>
+            <span class="loop right"></span>
+            <span class="knot"></span>
+            <span class="tail left"></span>
+            <span class="tail right"></span>
+          </div>
+
+          <div class="box">
+            <div class="shine"></div>
+            <div class="ribbonV"></div>
+            <div class="ribbonH"></div>
+            <div class="baseShadow"></div>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <section class="card" id="card" aria-live="polite">
+          <div class="cardTop">
+            <span class="chip" id="chip">🎄 Mensaje de temporada</span>
+            <button class="x" id="close" title="Cerrar">✕</button>
+          </div>
+
+          <h2 id="headline">Para ti ✨</h2>
+          <p id="message">Mensaje aquí</p>
+
+          <div class="actions">
+            <button class="btn primary" id="openAgain">🎁 Abrir otra vez</button>
+            <button class="btn soft" id="copyMsg">📋 Copiar mensaje</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="foot">Hecho con cariño para ti ❄️</div>
+    </div>
+  </main>
+
+  <script>
+    // ===== TEXTOS FIJOS (personaliza si quieres) =====
+    const TITLE = "Para ti ✨";
+    const CHIP_TEXT = "🎄";
+    // ===============================================
+
+    // 20 mensajes más largos (Navidad / Año Nuevo / temporada)
+    const MESSAGES = [
+`En esta temporada donde todo se llena de luces, quiero que sepas que una de mis luces favoritas eres tú.
+Gracias por estar, por sumar, por hacer que lo cotidiano se sienta más bonito. Ojalá este diciembre te abrace suave,
+te regale calma, y te recuerde que mereces cosas buenas. Si hoy te sientes cansad@, aquí estoy: para acompañarte,
+para darte paz y para celebrarte, aunque sea con un mensaje hecho con cariño.`,
+
+`No importa si este año fue fácil o difícil: me alegra que hayas llegado hasta aquí. De verdad.
+Que esta Navidad te encuentre con un corazón más tranquilo, con menos peso en los hombros y con más motivos para sonreír.
+Si pudiera envolverte un regalo, sería uno que dijera: “todo va a estar bien”, y que traiga dentro abrazos, paciencia,
+y una dosis enorme de amor bonito para ti.`,
+
+`Hoy te mando un deseo navideño muy simple: que te vaya bonito. Que lo que viene sea más amable,
+que lo que dolió se convierta en aprendizaje y que lo que sueñas se acerque poco a poco.
+Y si en algún momento dudas de ti, acuérdate de esto: eres más fuerte de lo que crees, y más especial de lo que imaginas.`,
+
+`Entre villancicos, frío y luces, solo quiero recordarte algo: me importas. Mucho.
+Me encanta coincidir contigo en esta vida, aunque sea en pedacitos, aunque sea en mensajes.
+Que este diciembre te regale momentos que se queden, personas que sumen y una paz que no se vaya cuando termine el mes.`,
+
+`Si tuviera que elegir un “milagro” de diciembre, elegiría que te sientas en paz contigo.
+Que no te exijas de más, que te hables bonito y que te des permiso de descansar.
+A veces el mejor regalo no es algo que se compra: es una mente tranquila, una vida con calma y alguien que te cuide a su manera.`,
+
+`Quiero que esta Navidad no sea solo una fecha, sino un respiro.
+Que comas rico, que te rías de verdad, que te abraces con los tuyos y que si te falta alguien, también te des permiso de sentir.
+Aquí va mi mensaje envuelto en cariño: gracias por existir, por intentar, por seguir. Estoy orgullos@ de ti.`,
+
+`Dicen que diciembre se siente diferente… y sí. Se siente a cierre, a memoria, a esperanza.
+Por eso hoy te deseo lo más valioso: que lo que viene te trate bonito.
+Que el año nuevo te sorprenda con oportunidades, con calma, con amor real y con momentos que te recuerden que vale la pena.`,
+
+`Este regalo no trae moño real, pero trae intención.
+Trae un “me acuerdo de ti”, un “te pienso”, un “te deseo cosas lindas”.
+Que esta temporada te abrace como una cobija en noche fría: suave, cálida y segura. Y que sepas que aquí tienes a alguien que te quiere bien.`,
+
+`Si el año te pegó duro, no significa que perdiste. Significa que resististe.
+Y resistir también es un triunfo.
+Esta Navidad, deseo que te reconcilies con tu ritmo, con tus procesos y con tus tiempos. No tienes que correr.
+Solo tienes que seguir, poquito a poquito, hacia donde te haga bien.`,
+
+`Hoy quiero brindarte algo que dura más que una fecha: mi cariño.
+Que este diciembre te encuentre con ganas de volver a ti, de cuidarte y de celebrar hasta lo pequeño.
+Ojalá te sorprenda un mensaje, un abrazo, una risa… y si no, que te sorprendas tú mismo con lo fuerte que eres.`,
+
+`Entre tanta prisa decembrina, yo solo quiero pausarme para decirte: gracias.
+Gracias por tu existencia, por tu forma de ser, por lo que inspiras sin darte cuenta.
+Que esta Navidad te traiga momentos tranquilos, conversaciones bonitas y una sensación de hogar, estés donde estés.`,
+
+`Te deseo una Navidad sin cargas innecesarias: sin culpas, sin “deberías”, sin exigencias imposibles.
+Que puedas respirar, disfrutar, y guardar en el corazón lo que sí vale.
+Y si hoy no te sientes en ánimo, está bien. También eso es humano. Aquí va un abrazo en forma de mensaje.`,
+
+`Ojalá esta temporada te regale una noticia bonita, una coincidencia feliz o una razón nueva para creer.
+A veces la vida cambia en un día cualquiera… y yo espero que te toque uno de esos días que se sienten como milagro.
+Mientras tanto, te mando cariño, paciencia y un “no estás sol@”.`,
+
+`Si pudiera escribir tu nombre en las luces del árbol, lo haría, para recordarte que eres importante.
+Que mereces amor del bueno: el que no duele, el que no confunde, el que se queda.
+Que este diciembre te trate con ternura y que el año nuevo te encuentre con el corazón más liviano.`,
+
+`Hay regalos que no se ven, pero se sienten: la tranquilidad, la compañía, las palabras correctas.
+Este mensaje quiere ser eso: un recordatorio de que eres valios@, de que lo estás haciendo lo mejor que puedes,
+y de que mereces un futuro con calma, con amor y con días que te devuelvan la esperanza.`,
+
+`Navidad también es para agradecer lo que sí fue bonito.
+Así que gracias por ser parte de lo bonito, aunque sea de lejos, aunque sea por ratos.
+Que este cierre de año te deje aprendizajes, pero también ternura. Y que lo nuevo te encuentre con ganas de intentarlo otra vez.`,
+
+`Deseo que el año nuevo te traiga claridad para elegirte, valentía para soltar lo que te apaga y paciencia para construir lo que sueñas.
+Que te rodees de gente que te celebre, y que no te olvides de celebrarte tú.
+Este regalo es un “yo creo en ti” envuelto en diciembre.`,
+
+`En esta época, muchos piden cosas. Yo hoy pido una para ti: que te sientas en paz.
+Que tus días se llenen de pequeños “sí”: sí a descansar, sí a cuidarte, sí a hablarte con amor.
+Que esta Navidad sea un abrazo largo, y que el año nuevo sea una puerta abierta a cosas mejores.`,
+
+`No sé cuál sea tu deseo para estas fechas, pero ojalá se te cumpla.
+Y si no se cumple como lo imaginabas, ojalá llegue algo incluso mejor.
+Te mando un mensaje que no caduca: eres importante, mereces amor bonito y siempre hay un nuevo comienzo esperando por ti.`,
+
+`Último regalito de diciembre: este recordatorio.
+Lo que has logrado hasta hoy vale. Lo que has superado también. Y lo que viene puede ser hermoso.
+Que la Navidad te regale calma, y el año nuevo te regale oportunidades.
+Y si un día te falta fuerza, aquí tienes este mensaje para volver a respirar.`
+    ];
+
+    // --- DOM
+    const snow = document.getElementById("snow");
+    const gift = document.getElementById("gift");
+    const card = document.getElementById("card");
+    const closeBtn = document.getElementById("close");
+    const openAgainBtn = document.getElementById("openAgain");
+    const copyBtn = document.getElementById("copyMsg");
+
+    const headlineEl = document.getElementById("headline");
+    const messageEl = document.getElementById("message");
+    const chipEl = document.getElementById("chip");
+
+    headlineEl.textContent = TITLE;
+    chipEl.textContent = CHIP_TEXT;
+
+    // --- Snow generation
+    (function makeSnow(){
+      const N = 42;
+      for(let i=0;i<N;i++){
+        const f = document.createElement("div");
+        f.className = "flake";
+        const size = 3 + Math.random()*4;
+        f.style.width = size + "px";
+        f.style.height = size + "px";
+        f.style.left = (Math.random()*100) + "vw";
+        f.style.opacity = (0.25 + Math.random()*0.6).toFixed(2);
+        f.style.setProperty("--dx", (Math.random()*140 - 70) + "px");
+        f.style.animationDuration = (6 + Math.random()*8) + "s";
+        f.style.animationDelay = (-Math.random()*10) + "s";
+        snow.appendChild(f);
+      }
+    })();
+
+    // --- Messages (no repeats until all used)
+    let bag = shuffle([...MESSAGES]);
+    let lastMessage = "";
+
+    function nextMessage(){
+      if (bag.length === 0) bag = shuffle([...MESSAGES]);
+      const msg = bag.pop();
+      lastMessage = msg;
+      messageEl.textContent = msg;
+    }
+
+    // --- Open/Close
+    let opened = false;
+
+    function openGift(){
+      if (opened) return;
+      opened = true;
+
+      nextMessage();
+      gift.classList.add("open");
+      burst(26);
+
+      setTimeout(() => card.classList.add("show"), 680);
+    }
+
+    function closeAll(){
+      card.classList.remove("show");
+      gift.classList.remove("open");
+      opened = false;
+    }
+
+    gift.addEventListener("click", openGift);
+    closeBtn.addEventListener("click", closeAll);
+
+    openAgainBtn.addEventListener("click", () => {
+      closeAll();
+      setTimeout(openGift, 280);
+    });
+
+    // --- Copy
+    copyBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(lastMessage);
+        copyBtn.textContent = "✅ Copiado";
+        setTimeout(() => copyBtn.textContent = "📋 Copiar mensaje", 1100);
+      }catch(e){
+        alert("No se pudo copiar. Selecciona el texto y cópialo manualmente 🙂");
+      }
+    });
+
+    // --- Particles
+    function burst(n=22){
+      const icons = ["✨","🎄","❄️","⭐","🎁","🧣","☃️"];
+      const rect = gift.getBoundingClientRect();
+      const ox = rect.left + rect.width/2;
+      const oy = rect.top + rect.height/2;
+
+      for(let i=0;i<n;i++){
+        const p = document.createElement("div");
+        p.className = "p";
+        p.textContent = icons[Math.floor(Math.random()*icons.length)];
+        p.style.left = ox + "px";
+        p.style.top  = (oy + 38) + "px";
+        p.style.fontSize = (14 + Math.random()*22) + "px";
+        p.style.setProperty("--dx", (Math.random()*320 - 160) + "px");
+        p.style.setProperty("--rot", (Math.random()*140 - 70) + "deg");
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1900);
+      }
+    }
+
+    function shuffle(arr){
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+  </script>
+</body>
+</html>
